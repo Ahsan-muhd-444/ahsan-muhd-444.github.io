@@ -24,6 +24,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.ico{display:block;color:var(--soft);flex:none}
 .label{font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.012em}
 h2{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.08}
@@ -183,7 +184,14 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .card p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.55}
 .card .stack{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:6px}
 .card .stack span{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 9px;background:#0d0d10}
-.card.lead{grid-column:span 2;grid-row:span 1;background:linear-gradient(135deg,#1b1b20,#131316 60%)}
+.card.lead{grid-column:span 2;background:linear-gradient(135deg,#1b1b20,#131316 60%)}
+.card.lead .shot{order:-1}
+.card.lead .shot img{aspect-ratio:16/9;object-position:50% 0}
+.card .txt{display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.shot{flex:none;margin:0;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#fff}
+.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.shot.plot img{aspect-ratio:16/10;object-position:50% 40%}
+.card:hover .shot img{transform:scale(1.035)}
 .card.lead h3{font-size:clamp(26px,3.4vw,34px)}
 .card .go{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .more{margin-top:22px}
@@ -197,12 +205,16 @@ section{padding:72px 0;border-top:1px solid var(--line)}
     <p class="intro">A selection from my GitHub. Each card opens the repository with the code and a README.</p>
     <div class="cards">
       <a class="card lead" href="https://github.com/ahsan-muhd-444/cineverse" rel="noopener">
-        <span class="go">Real-time web app</span>
-        <h3>CineVerse</h3>
-        <p>A private cinema for two. Open a room, send the link and press play: every play, pause and seek stays in sync for both people, with live chat, voice and video calls and screen sharing beside the film. No sign-up and no database. I built it so my sister and I could watch a movie together from different countries.</p>
-        <div class="stack"><span>Next.js</span><span>Node.js</span><span>Socket.IO</span><span>WebRTC</span></div>
+        <div class="txt">
+          <span class="go">Real-time web app</span>
+          <h3>CineVerse</h3>
+          <p>A private cinema for two. Open a room, send the link and press play: every play, pause and seek stays in sync for both people, with live chat, voice and video calls and screen sharing beside the film. No sign-up and no database. I built it so my sister and I could watch a movie together from different countries.</p>
+          <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>Socket.IO</span><span>WebRTC</span></div>
+        </div>
+        <figure class="shot"><img src="cineverse.jpg" width="1280" height="720" loading="lazy" alt="CineVerse home page: Watch anything side by side, with buttons to create a watch room or join with a code"></figure>
       </a>
       <a class="card" href="https://github.com/ahsan-muhd-444/house-price-prediction" rel="noopener">
+        <figure class="shot plot"><img src="amesml.jpg" width="984" height="684" loading="lazy" alt="Scatter plot of actual against predicted house sale prices, with points close to the perfect-prediction line"></figure>
         <span class="go">Machine learning</span>
         <h3>House price prediction (amesml)</h3>
         <p>Predicts Ames house prices from 79 features. It began as a university notebook (R² 0.87 with linear regression) and is now an installable Python package with a command-line tool, a REST API and a Docker image.</p>
@@ -253,6 +265,8 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .path h2{margin:14px 0 34px}
 .entry{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
 .entry time{font:400 13px/1.5 var(--mono);color:var(--mute)}
+.entry time .ico{width:40px;height:40px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:14px}
+@media (max-width:700px){.entry time{display:flex;gap:12px;align-items:center}.entry time .ico{margin-bottom:0}}
 .entry h3{font-size:24px;font-weight:700;line-height:1.15}
 .entry .org{color:var(--soft);margin:6px 0 12px}
 .entry ul{margin:0;padding-left:18px;color:var(--soft);max-width:40em}
@@ -265,7 +279,7 @@ section{padding:72px 0;border-top:1px solid var(--line)}
     <span class="label">Path</span>
     <h2>Experience and education</h2>
     <article class="entry">
-      <time>Jul 2025 to Sep 2025<br>Islamabad, Pakistan</time>
+      <time><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Jul 2025 to Sep 2025<br>Islamabad, Pakistan</span></time>
       <div>
         <span class="tag">Internship</span>
         <h3>Frontend Developer Intern</h3>
@@ -278,7 +292,7 @@ section{padding:72px 0;border-top:1px solid var(--line)}
       </div>
     </article>
     <article class="entry">
-      <time>Feb 2025 to 2029<br>Lahore, Pakistan</time>
+      <time><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.3 2.7 3 6 3s6-1.7 6-3v-4.5M22 9v6"/></svg><span>Feb 2025 to 2029<br>Lahore, Pakistan</span></time>
       <div>
         <span class="tag">Education</span>
         <h3>BS Software Engineering</h3>
@@ -297,7 +311,7 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .group:last-child:nth-child(odd){grid-column:1/-1}
 .group{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-.group h3{font-size:20px;font-weight:700;margin-bottom:4px}
+.group h3{font-size:20px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:10px}
 .group p{margin:0 0 16px;font-size:14px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips li{transition:border-color .2s,transform .2s;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px/1.2 var(--body);color:var(--ink);background:#0d0d10}
@@ -310,11 +324,11 @@ section{padding:72px 0;border-top:1px solid var(--line)}
     <span class="label">Skills</span>
     <h2>What I work with</h2>
     <div class="groups">
-      <div class="group"><h3>Languages</h3><p>Used in coursework and projects</p><ul class="chips"><li>C++</li><li>Java</li><li>Python</li><li>JavaScript</li><li>SQL</li><li>HTML and CSS</li></ul></div>
-      <div class="group"><h3>Computer science</h3><p>The base everything else sits on</p><ul class="chips"><li>Data Structures and Algorithms</li><li>Object-Oriented Programming</li><li>Database Systems</li><li>Design patterns</li></ul></div>
-      <div class="group"><h3>Web and backend</h3><p>From my internship and projects</p><ul class="chips"><li>React</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>Socket.IO</li><li>WebRTC</li><li>Spring Boot</li><li>Flask</li><li>FastAPI</li></ul></div>
-      <div class="group now"><h3>AI and data</h3><p>Where I'm heading</p><ul class="chips"><li>scikit-learn</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Data analysis</li><li>Machine learning</li><li>Generative AI basics</li></ul></div>
-      <div class="group"><h3>Tools</h3><p>Day to day</p><ul class="chips"><li>Git and GitHub</li><li>Docker</li><li>Jupyter</li><li>VS Code</li></ul></div>
+      <div class="group"><h3><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Languages</h3><p>Used in coursework and projects</p><ul class="chips"><li>C++</li><li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>HTML and CSS</li></ul></div>
+      <div class="group"><h3><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M11 7l-5 10M13 7l5 10"/></svg>Computer science</h3><p>The base everything else sits on</p><ul class="chips"><li>Data Structures and Algorithms</li><li>Object-Oriented Programming</li><li>Database Systems</li><li>Design patterns</li></ul></div>
+      <div class="group"><h3><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>Web and backend</h3><p>From my internship and projects</p><ul class="chips"><li>React</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>Socket.IO</li><li>WebRTC</li><li>Spring Boot</li><li>Flask</li><li>FastAPI</li></ul></div>
+      <div class="group now"><h3><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-6"/></svg>AI and data</h3><p>Where I'm heading</p><ul class="chips"><li>scikit-learn</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Data analysis</li><li>Machine learning</li><li>Generative AI basics</li></ul></div>
+      <div class="group"><h3><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Tools</h3><p>Day to day</p><ul class="chips"><li>Git and GitHub</li><li>Docker</li><li>Jupyter</li><li>VS Code</li></ul></div>
     </div>
   </div>
 </section>
@@ -351,6 +365,8 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .link{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;min-width:0;transition:border-color .2s}
 a.link:hover{border-color:var(--soft)}
 .link b{font:500 16px/1.35 var(--body);overflow-wrap:anywhere}
+.link .label{display:flex;align-items:center;gap:8px}
+.link .label .ico{width:18px;height:18px}
 .mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #copy{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 11px;cursor:pointer}
 #copy:hover{border-color:var(--soft)}
@@ -364,16 +380,16 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mute);fo
     <p>I'm open to internships, projects and collaboration, especially where I can learn more about AI, machine learning and data.</p>
     <div class="links">
       <div class="link">
-        <span class="label">Email</span>
+        <span class="label"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</span>
         <b><a href="mailto:ahsanmuhd444@gmail.com" id="mail">ahsanmuhd444@gmail.com</a></b>
         <div class="mail"><button type="button" id="copy">Copy address</button></div>
       </div>
       <a class="link" href="https://www.linkedin.com/in/muhammad-ahsan-4a8154364" rel="noopener">
-        <span class="label">LinkedIn</span>
+        <span class="label"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>LinkedIn</span>
         <b>linkedin.com/in/muhammad-ahsan-4a8154364</b>
       </a>
       <a class="link" href="https://github.com/ahsan-muhd-444" rel="noopener">
-        <span class="label">GitHub</span>
+        <span class="label"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>GitHub</span>
         <b>github.com/ahsan-muhd-444</b>
       </a>
     </div>
