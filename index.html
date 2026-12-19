@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Ahsan | Muhammad Ahsan portfolio</title>
+<meta name="description" content="Muhammad Ahsan, software engineering student at COMSATS Lahore working toward AI and machine learning. Projects, experience, skills and contact.">
+<link rel="canonical" href="https://ahsan-muhd-444.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahsan-muhd-444.github.io/">
+<meta property="og:title" content="Meet Ahsan | Code with purpose">
+<meta property="og:description" content="Software engineering student at COMSATS Lahore working toward AI and machine learning. Projects, experience, skills and contact.">
+<meta property="og:image" content="https://ahsan-muhd-444.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: one monochrome world taken from his photo and banner (black, studio gray, white). Wide display type, mono labels, thin light lines. One live moment: a model learning in the hero. */
+:root{color-scheme:dark;--bg:#0a0a0c;--panel:#131316;--line:#2a2a30;--ink:#f4f4f6;--soft:#c9cad1;--mute:#9a9ca5;--ok:#63d28f;
+--display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.label{font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.05}
+section{padding:72px 0;border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(10,10,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font:700 18px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav nav a{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:6px 0}
+.nav nav a:hover{color:var(--ink)}
+@media (max-width:640px){.nav nav a.opt{display:none}.nav nav{gap:16px}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Meet Ahsan</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Projects</a>
+      <a class="opt" href="#path">Path</a>
+      <a class="opt" href="#skills">Skills</a>
+      <a class="opt" href="#certs">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;border-top:0;padding:56px 0 84px}
+#waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:48px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--panel);font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(99,210,143,.16)}
+.meet{font:700 clamp(22px,3.2vw,34px)/1 var(--display);letter-spacing:-.02em;color:var(--soft);margin:26px 0 0}
+.hero h1{font-size:clamp(52px,10.5vw,124px);font-weight:800;line-height:.92;letter-spacing:-.045em;margin:10px 0 22px}
+.hero p.lede{font-size:clamp(17px,2.1vw,20px);color:var(--soft);max-width:34em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--soft)}
+.btn.solid{background:var(--ink);color:#0a0a0c;border-color:var(--ink)}
+.btn.solid:hover{background:#fff}
+.portrait{position:relative;margin:0}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:1px solid var(--line)}
+.fit{position:absolute;left:-34px;bottom:-44px;width:min(236px,60%);background:rgba(19,19,22,.94);border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.fit canvas{display:block;width:100%;aspect-ratio:3/2;border-radius:9px;background:#0d0d10}
+.fit .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}
+.fit output{font:400 11px/1.35 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.fit button{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 10px;cursor:pointer}
+.fit button:hover{border-color:var(--soft)}
+.fit small{display:block;margin-top:8px;font:400 11px/1.4 var(--body);color:var(--mute)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:34px}.portrait{max-width:420px}.fit{position:static;width:100%;margin-top:12px;box-shadow:none}}
+</style>
+<section class="hero" id="top">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="status"><i></i>Open to internships and projects</span>
+      <p class="meet">Meet Ahsan.</p>
+      <h1>Code with purpose.</h1>
+      <p class="lede">I'm Muhammad Ahsan, a software engineering student at COMSATS University Islamabad, Lahore Campus. I'm working my way toward AI and machine learning, one solid foundation at a time.</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn" href="https://github.com/ahsan-muhd-444" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/muhammad-ahsan-4a8154364" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="photo.jpg" width="960" height="1176" alt="Portrait of Muhammad Ahsan in a black sweater against a gray studio background">
+      <div class="fit">
+        <canvas id="fit" width="492" height="328" role="img" aria-label="Two groups of points and a line that moves until it separates them"></canvas>
+        <div class="row"><output id="fit-stat" for="fit-again">epoch 0</output><button type="button" id="fit-again">Retrain</button></div>
+        <small>A logistic regression model learning to separate 80 random points, live in your browser.</small>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+.facts{padding:0;border-top:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fact{padding:26px 22px 26px 0;border-right:1px solid var(--line);margin-right:22px}
+.fact:last-child{border-right:0;margin-right:0}
+.fact b{display:block;font:700 26px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fact span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--mute)}
+@media (max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fact{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}.fact:nth-last-child(-n+2){border-bottom:0}}
+</style>
+<section class="facts" aria-label="At a glance">
+  <div class="wrap">
+    <div class="fact"><b>1st place</b><span>404 Hackathon</span></div>
+    <div class="fact"><b>25+ projects</b><span>Public on GitHub in Python, Java, C++ and JavaScript</span></div>
+    <div class="fact"><b>5 certificates</b><span>Python, AI and data</span></div>
+    <div class="fact"><b>2025 to 2029</b><span>BS Software Engineering, COMSATS Lahore</span></div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.goal{font:500 clamp(24px,3.4vw,36px)/1.22 var(--display);letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance}
+.about p{color:var(--soft);margin:0 0 16px;max-width:36em}
+.found{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.found li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.found span{font:400 13px/1 var(--mono);color:var(--mute)}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr;gap:34px}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <span class="label">About</span>
+      <p class="goal">My goal is to build intelligent systems that analyze data, learn from patterns and solve real-world problems.</p>
+    </div>
+    <div>
+      <p>I study software engineering at COMSATS University Islamabad, Lahore Campus, and my interest is artificial intelligence and machine learning.</p>
+      <p>Right now I'm sharpening my problem solving and preparing for the AI side of the field: data analysis, machine learning and model development. I'm actively learning and looking for opportunities to grow in AI and data science.</p>
+      <span class="label">Foundations so far</span>
+      <ul class="found">
+        <li>Programming Fundamentals <span>C++</span></li>
+        <li>Object-Oriented Programming <span>Java</span></li>
+        <li>Data Structures and Algorithms <span>C++</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.work h2{margin:14px 0 10px}
+.work .intro{color:var(--soft);max-width:38em;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--soft);transform:translateY(-2px)}
+.card h3{font-size:22px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.card p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.55}
+.card .stack{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.card .stack span{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 9px;background:#0d0d10}
+.card.lead{grid-column:span 2;background:linear-gradient(135deg,#1b1b20,#131316 60%)}
+.card.lead h3{font-size:clamp(26px,3.4vw,34px)}
+.card .go{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.more{margin-top:22px}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}.card.lead{grid-column:auto}}
+</style>
+<section class="work" id="work">
+  <div class="wrap">
+    <span class="label">Projects</span>
+    <h2>Things I've built</h2>
+    <p class="intro">A selection from my GitHub. Each card opens the repository with the code and a README.</p>
+    <div class="cards">
+      <a class="card lead" href="https://github.com/ahsan-muhd-444/house-price-prediction" rel="noopener">
+        <span class="go">Machine learning</span>
+        <h3>House price prediction (amesml)</h3>
+        <p>A reproducible pipeline that predicts Ames Housing prices, packaged as an installable Python package with a command-line tool, a REST API and a Docker image.</p>
+        <div class="stack"><span>Python</span><span>scikit-learn</span><span>FastAPI</span><span>Docker</span></div>
+      </a>
+      <a class="card" href="https://github.com/ahsan-muhd-444/movie-recommender" rel="noopener">
+        <span class="go">Recommendation</span>
+        <h3>Movie recommender</h3>
+        <p>A movie recommendation engine written from scratch in pure Python.</p>
+        <div class="stack"><span>Python</span></div>
+      </a>
+      <a class="card" href="https://github.com/ahsan-muhd-444/cpp-to-dsa-roadmap" rel="noopener">
+        <span class="go">Study track</span>
+        <h3>C++ to DSA roadmap</h3>
+        <p>My C++ study track from programming fundamentals through OOP, data structures and algorithms, and database systems, with notes, runnable code, quizzes and solutions.</p>
+        <div class="stack"><span>C++</span></div>
+      </a>
+      <a class="card" href="https://github.com/ahsan-muhd-444/leetcode-solutions" rel="noopener">
+        <span class="go">Problem solving</span>
+        <h3>LeetCode solutions</h3>
+        <p>An organized collection of 45 classic LeetCode problems, solved in Python.</p>
+        <div class="stack"><span>Python</span></div>
+      </a>
+      <a class="card" href="https://github.com/ahsan-muhd-444/design-patterns" rel="noopener">
+        <span class="go">Software design</span>
+        <h3>Design patterns</h3>
+        <p>All 23 classic Gang of Four design patterns, implemented one by one in Java.</p>
+        <div class="stack"><span>Java</span></div>
+      </a>
+      <a class="card" href="https://github.com/ahsan-muhd-444/job-portal" rel="noopener">
+        <span class="go">Full stack</span>
+        <h3>Job portal</h3>
+        <p>A job board where employers post openings and review applicants, and job seekers browse, apply and track their applications.</p>
+        <div class="stack"><span>JavaScript</span></div>
+      </a>
+    </div>
+    <p class="more"><a class="btn" href="https://github.com/ahsan-muhd-444?tab=repositories" rel="noopener">See all repositories on GitHub</a></p>
+  </div>
+</section>
+
+<style>
+.path h2{margin:14px 0 34px}
+.entry{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.entry time{font:400 13px/1.5 var(--mono);color:var(--mute)}
+.entry h3{font-size:24px;font-weight:700;line-height:1.15}
+.entry .org{color:var(--soft);margin:6px 0 12px}
+.entry ul{margin:0;padding-left:18px;color:var(--soft);max-width:40em}
+.entry li{margin:6px 0}
+.tag{display:inline-block;margin-bottom:10px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+@media (max-width:700px){.entry{grid-template-columns:1fr;gap:10px}}
+</style>
+<section class="path" id="path">
+  <div class="wrap">
+    <span class="label">Path</span>
+    <h2>Experience and education</h2>
+    <article class="entry">
+      <time>Jul 2025 to Sep 2025<br>Islamabad, Pakistan</time>
+      <div>
+        <span class="tag">Internship</span>
+        <h3>Frontend Developer Intern</h3>
+        <p class="org">DevelopersHub Corporation</p>
+        <ul>
+          <li>Built responsive, user-friendly web interfaces with HTML, CSS and JavaScript.</li>
+          <li>Worked with a team of developers on live projects.</li>
+          <li>Practised UI/UX design, component-based architecture and cross-browser compatibility.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="entry">
+      <time>Feb 2025 to 2029<br>Lahore, Pakistan</time>
+      <div>
+        <span class="tag">Education</span>
+        <h3>BS Software Engineering</h3>
+        <p class="org">COMSATS University Islamabad, Lahore Campus</p>
+        <ul>
+          <li>Coursework so far: programming fundamentals, object-oriented programming, data structures and algorithms.</li>
+          <li>Exploring web development, mobile apps and emerging tech alongside my degree.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.skills h2{margin:14px 0 34px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.group h3{font-size:20px;font-weight:700;margin-bottom:4px}
+.group p{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px/1.2 var(--body);color:var(--ink);background:#0d0d10}
+.group.now{border-style:dashed}
+@media (max-width:700px){.groups{grid-template-columns:1fr}}
+</style>
+<section class="skills" id="skills">
+  <div class="wrap">
+    <span class="label">Skills</span>
+    <h2>What I work with</h2>
+    <div class="groups">
+      <div class="group"><h3>Languages</h3><p>Used in coursework and practice</p><ul class="chips"><li>C++</li><li>Java</li><li>Python</li></ul></div>
+      <div class="group"><h3>Computer science</h3><p>The base everything else sits on</p><ul class="chips"><li>Data Structures and Algorithms</li><li>Object-Oriented Programming</li><li>Databases</li></ul></div>
+      <div class="group"><h3>Web and backend</h3><p>From my internship and projects</p><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Flask</li><li>FastAPI</li><li>Docker</li></ul></div>
+      <div class="group now"><h3>AI and data</h3><p>Where I'm heading</p><ul class="chips"><li>scikit-learn</li><li>Data analysis</li><li>Machine learning</li><li>Model building</li><li>Generative AI basics</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.certs h2{margin:14px 0 26px}
+.certs ol{list-style:none;margin:0;padding:0;counter-reset:c}
+.certs li{counter-increment:c;display:flex;gap:22px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font:500 clamp(18px,2.4vw,24px)/1.25 var(--display);letter-spacing:-.01em}
+.certs li:last-child{border-bottom:1px solid var(--line)}
+.certs li::before{content:counter(c,decimal-leading-zero);font:400 13px/1 var(--mono);color:var(--mute);letter-spacing:.08em;min-width:26px}
+</style>
+<section class="certs" id="certs">
+  <div class="wrap">
+    <span class="label">Certificates</span>
+    <h2>Five courses completed</h2>
+    <ol>
+      <li>Python Data Structures</li>
+      <li>Crash Course on Python</li>
+      <li>Introduction to Artificial Intelligence (AI)</li>
+      <li>Introduction to Generative AI for Data Analysis</li>
+      <li>Data Processing and Optimization with Generative AI</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.contact{padding-bottom:56px}
+.contact h2{font-size:clamp(38px,7vw,84px);font-weight:800;line-height:.96;letter-spacing:-.04em;margin:16px 0 18px}
+.contact p{color:var(--soft);max-width:34em;margin:0 0 30px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.link{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;min-width:0;transition:border-color .2s}
+a.link:hover{border-color:var(--soft)}
+.link b{font:500 16px/1.35 var(--body);overflow-wrap:anywhere}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#copy{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 11px;cursor:pointer}
+#copy:hover{border-color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mute);font:400 12px/1.5 var(--mono)}
+@media (max-width:760px){.links{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="label">Contact</span>
+    <h2>Let's build something useful.</h2>
+    <p>I'm open to internships, projects and collaboration, especially where I can learn more about AI, machine learning and data.</p>
+    <div class="links">
+      <div class="link">
+        <span class="label">Email</span>
+        <b><a href="mailto:ahsanmuhd444@gmail.com" id="mail">ahsanmuhd444@gmail.com</a></b>
+        <div class="mail"><button type="button" id="copy">Copy address</button></div>
+      </div>
+      <a class="link" href="https://www.linkedin.com/in/muhammad-ahsan-4a8154364" rel="noopener">
+        <span class="label">LinkedIn</span>
+        <b>linkedin.com/in/muhammad-ahsan-4a8154364</b>
+      </a>
+      <a class="link" href="https://github.com/ahsan-muhd-444" rel="noopener">
+        <span class="label">GitHub</span>
+        <b>github.com/ahsan-muhd-444</b>
+      </a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Muhammad Ahsan · Lahore, Punjab, Pakistan</div></footer>
+
+<script>
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Light wave lines behind the hero, the same motif as the LinkedIn banner.
+  var wv = document.getElementById('waves');
+  function waves(){
+    var r = wv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio||1, 2);
+    if(!r.width) return;
+    wv.width = r.width*d; wv.height = r.height*d;
+    var c = wv.getContext('2d'); c.scale(d,d); c.lineWidth = 1.2;
+    for(var k=0;k<9;k++){
+      var y0 = r.height*(0.10+0.105*k), amp = 16+3*k, lam = r.width*(0.62+0.04*k), ph = 0.7*k;
+      for(var x=0;x<r.width;x+=6){
+        c.strokeStyle = 'rgba(255,255,255,'+(0.085*Math.min(1,Math.max(0,(x-r.width*0.18)/(r.width*0.45)))).toFixed(3)+')';
+        c.beginPath(); c.moveTo(x, y0+amp*Math.sin(6.2832*x/lam+ph)); c.lineTo(x+6, y0+amp*Math.sin(6.2832*(x+6)/lam+ph)); c.stroke();
+      }
+    }
+  }
+
+  // A small logistic regression model trained by gradient descent on two random groups of points.
+  var cv = document.getElementById('fit'), out = document.getElementById('fit-stat'), again = document.getElementById('fit-again');
+  var ctx = cv.getContext('2d'), pts, w, b, ep, raf = 0, seed = 20261219, last = {loss:0.693, acc:0.5}, EPOCHS = 200;
+  function rnd(){ seed = (seed*1664525+1013904223)%4294967296; return seed/4294967296; }
+  function gauss(){ return Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(6.2832*rnd()); }
+  function make(){
+    pts = []; var a = rnd()*Math.PI, cx = Math.cos(a)*0.17, cy = Math.sin(a)*0.17;
+    for(var i=0;i<40;i++){
+      pts.push({x: cx+gauss()*0.085, y: cy+gauss()*0.085, t:1});
+      pts.push({x:-cx+gauss()*0.085, y:-cy+gauss()*0.085, t:0});
+    }
+    var r = rnd()*6.2832; w = [Math.cos(r)*0.6, Math.sin(r)*0.6]; b = 0; ep = 0;
+  }
+  function step(){
+    var g0=0, g1=0, gb=0, loss=0, ok=0, n=pts.length;
+    for(var i=0;i<n;i++){
+      var p = pts[i], s = 1/(1+Math.exp(-(w[0]*p.x+w[1]*p.y+b))), dlt = s-p.t;
+      g0 += dlt*p.x; g1 += dlt*p.y; gb += dlt;
+      loss -= p.t ? Math.log(s+1e-9) : Math.log(1-s+1e-9);
+      if((s>0.5) === (p.t===1)) ok++;
+    }
+    var lr = 6; w[0] -= lr*g0/n; w[1] -= lr*g1/n; b -= lr*gb/n; ep++;
+    last = {loss: loss/n, acc: ok/n};
+  }
+  function draw(){
+    var W = cv.width, H = cv.height, s = Math.min(W,H)*1.25, ox = W/2, oy = H/2;
+    ctx.clearRect(0,0,W,H);
+    var m = Math.hypot(w[0],w[1]) || 1, nx = w[0]/m, ny = w[1]/m, px = -b*nx/m, py = -b*ny/m, tx = -ny, ty = nx, far = 3;
+    function P(x,y){ return [ox+x*s, oy+y*s]; }
+    var A = P(px+tx*far, py+ty*far), B = P(px-tx*far, py-ty*far), C = P(px-tx*far+nx*far, py-ty*far+ny*far), D = P(px+tx*far+nx*far, py+ty*far+ny*far);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.lineTo(C[0],C[1]); ctx.lineTo(D[0],D[1]); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#f4f4f6'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+    for(var i=0;i<pts.length;i++){
+      var q = P(pts[i].x, pts[i].y); ctx.beginPath(); ctx.arc(q[0],q[1],6.5,0,6.2832);
+      if(pts[i].t){ ctx.fillStyle = '#f4f4f6'; ctx.fill(); } else { ctx.strokeStyle = '#9a9ca5'; ctx.lineWidth = 2.5; ctx.stroke(); }
+    }
+    out.textContent = 'epoch ' + ep + ' · loss ' + last.loss.toFixed(3) + ' · accuracy ' + Math.round(last.acc*100) + '%';
+  }
+  function run(){
+    cancelAnimationFrame(raf);
+    if(still){ while(ep<EPOCHS) step(); draw(); return; }
+    (function tick(){ step(); draw(); if(ep<EPOCHS) raf = requestAnimationFrame(tick); })();
+  }
+  again.addEventListener('click', function(){ make(); run(); });
+
+  // Copy the email address; the address is also plain text on the page.
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function(){
+    var done = function(){ copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy address'; }, 1600); };
+    try { navigator.clipboard.writeText('ahsanmuhd444@gmail.com').then(done, function(){ copy.textContent = 'Select the address above'; }); }
+    catch(e){ copy.textContent = 'Select the address above'; }
+  });
+
+  make(); run(); waves();
+  window.addEventListener('resize', waves);
+})();
+</script>
+</body>
+</html>
