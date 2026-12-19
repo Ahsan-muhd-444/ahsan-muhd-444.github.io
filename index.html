@@ -29,10 +29,19 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 h2{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.08}
 section{padding:72px 0;border-top:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#bar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;z-index:40;pointer-events:none}
+.js [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes settle{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.js .hero .status,.js .hero .meet,.js .hero h1,.js .hero .lede,.js .hero .cta{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.js .hero .meet{animation-delay:.08s}.js .hero h1{animation-delay:.16s}.js .hero .lede{animation-delay:.28s}.js .hero .cta{animation-delay:.38s}
+.js .hero .portrait{animation:settle 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-reveal]{opacity:1;transform:none}#bar{display:none}}
 </style>
 </head>
 <body>
+<div id="bar" aria-hidden="true"></div>
 
 <style>
 .nav{position:sticky;top:0;z-index:20;background:rgba(10,10,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -40,7 +49,8 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .brand{font:700 18px/1 var(--display);text-decoration:none;letter-spacing:0}
 .nav nav{display:flex;gap:22px;flex-wrap:wrap}
 .nav nav a{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:6px 0}
-.nav nav a:hover{color:var(--ink)}
+.nav nav a{transition:color .2s}
+.nav nav a:hover,.nav nav a[aria-current]{color:var(--ink)}
 @media (max-width:640px){.nav nav a.opt{display:none}.nav nav{gap:16px}}
 </style>
 <header class="nav">
@@ -72,7 +82,9 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .btn.solid{background:var(--ink);color:#0a0a0c;border-color:var(--ink)}
 .btn.solid:hover{background:#fff}
 .portrait{position:relative;margin:0}
-.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:1px solid var(--line)}
+.portrait{overflow:hidden;border-radius:22px;border:1px solid var(--line)}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.portrait:hover img{transform:scale(1.03)}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:34px}.portrait{max-width:420px}}
 </style>
 <section class="hero" id="top">
@@ -163,7 +175,10 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .work .intro{color:var(--soft);max-width:38em;margin:0 0 30px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--soft);transform:translateY(-2px)}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.075),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card:hover{border-color:var(--soft);transform:translateY(-3px)}
 .card h3{font-size:22px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
 .card p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.55}
 .card .stack{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:6px}
@@ -285,8 +300,9 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .group h3{font-size:20px;font-weight:700;margin-bottom:4px}
 .group p{margin:0 0 16px;font-size:14px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.chips li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px/1.2 var(--body);color:var(--ink);background:#0d0d10}
+.chips li{transition:border-color .2s,transform .2s;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px/1.2 var(--body);color:var(--ink);background:#0d0d10}
 .group.now{border-style:dashed}
+.chips li:hover{border-color:var(--soft);transform:translateY(-2px)}
 @media (max-width:700px){.groups{grid-template-columns:1fr}}
 </style>
 <section class="skills" id="skills">
@@ -369,21 +385,25 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mute);fo
 (function(){
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Light wave lines behind the hero, the same motif as the LinkedIn banner.
-  var wv = document.getElementById('waves');
-  function waves(){
+  // Light wave lines behind the hero, the same motif as the LinkedIn banner. They drift slowly.
+  var wv = document.getElementById('waves'), wctx = wv.getContext('2d'), wW = 0, wH = 0, wOn = true, wRaf = 0;
+  function sizeWaves(){
     var r = wv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio||1, 2);
-    if(!r.width) return;
-    wv.width = r.width*d; wv.height = r.height*d;
-    var c = wv.getContext('2d'); c.scale(d,d); c.lineWidth = 1.2;
+    wW = r.width; wH = r.height; if(!wW) return;
+    wv.width = wW*d; wv.height = wH*d; wctx.setTransform(d,0,0,d,0,0); drawWaves(performance.now());
+  }
+  function drawWaves(t){
+    if(!wW) return;
+    wctx.clearRect(0,0,wW,wH); wctx.lineWidth = 1.2;
     for(var k=0;k<9;k++){
-      var y0 = r.height*(0.10+0.105*k), amp = 16+3*k, lam = r.width*(0.62+0.04*k), ph = 0.7*k;
-      for(var x=0;x<r.width;x+=6){
-        c.strokeStyle = 'rgba(255,255,255,'+(0.085*Math.min(1,Math.max(0,(x-r.width*0.18)/(r.width*0.45)))).toFixed(3)+')';
-        c.beginPath(); c.moveTo(x, y0+amp*Math.sin(6.2832*x/lam+ph)); c.lineTo(x+6, y0+amp*Math.sin(6.2832*(x+6)/lam+ph)); c.stroke();
+      var y0 = wH*(0.10+0.105*k), amp = 16+3*k, lam = wW*(0.62+0.04*k), ph = 0.7*k + t*0.00022*(1+k*0.12);
+      for(var x=0;x<wW;x+=8){
+        wctx.strokeStyle = 'rgba(255,255,255,'+(0.085*Math.min(1,Math.max(0,(x-wW*0.18)/(wW*0.45)))).toFixed(3)+')';
+        wctx.beginPath(); wctx.moveTo(x, y0+amp*Math.sin(6.2832*x/lam+ph)); wctx.lineTo(x+8, y0+amp*Math.sin(6.2832*(x+8)/lam+ph)); wctx.stroke();
       }
     }
   }
+  function loopWaves(t){ if(!wOn || still) return; drawWaves(t); wRaf = requestAnimationFrame(loopWaves); }
 
   // A small logistic regression model trained by gradient descent on two random groups of points.
   var cv = document.getElementById('fit'), out = document.getElementById('fit-stat'), again = document.getElementById('fit-again');
@@ -438,8 +458,47 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mute);fo
     catch(e){ copy.textContent = 'Select the address above'; }
   });
 
-  make(); run(); waves();
-  window.addEventListener('resize', waves);
+  make(); draw(); sizeWaves();
+  window.addEventListener('resize', sizeWaves);
+
+  var IO = 'IntersectionObserver' in window;
+  // The model starts training when it scrolls into view, so the visitor sees it learn.
+  if(IO){
+    var seen = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ seen.disconnect(); run(); } }, {threshold:0.35});
+    seen.observe(cv);
+    new IntersectionObserver(function(es){ wOn = es[0].isIntersecting; cancelAnimationFrame(wRaf); if(wOn) wRaf = requestAnimationFrame(loopWaves); }).observe(wv);
+  } else { run(); }
+
+  if(!still){
+    // Sections rise into place as they are scrolled to.
+    if(IO){
+      document.documentElement.classList.add('js');
+      var groups = ['.facts .fact','.about .wrap > div','.card','.entry','.group','.certs li','.link'];
+      var singles = ['section .wrap > .label','.work h2','.work .intro','.more','.path h2','.skills h2','.certs h2','.contact h2','.contact p'];
+      var show = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(!e.isIntersecting) return; var el = e.target; show.unobserve(el); el.classList.add('in');
+          setTimeout(function(){ el.removeAttribute('data-reveal'); el.style.removeProperty('--d'); }, 1500); });
+      }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+      groups.forEach(function(sel){ var by = new Map();
+        document.querySelectorAll(sel).forEach(function(el){ var n = by.get(el.parentNode) || 0; by.set(el.parentNode, n+1);
+          el.setAttribute('data-reveal',''); el.style.setProperty('--d', Math.min(n,5)*70+'ms'); show.observe(el); }); });
+      singles.forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ if(el.closest('.hero')) return; el.setAttribute('data-reveal',''); show.observe(el); }); });
+
+      // The nav shows which section is on screen.
+      var links = {}; document.querySelectorAll('.nav nav a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+      var spy = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return;
+        for(var k in links) links[k].removeAttribute('aria-current'); if(links[e.target.id]) links[e.target.id].setAttribute('aria-current','true'); }); },
+        {rootMargin:'-45% 0px -50% 0px'});
+      document.querySelectorAll('section[id]').forEach(function(sec){ if(sec.id !== 'top') spy.observe(sec); });
+    }
+    // Reading progress along the top edge.
+    var bar = document.getElementById('bar'), tick = false;
+    function prog(){ tick = false; var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY/h) : 0) + ')'; }
+    addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(prog); } }, {passive:true}); prog();
+    // A soft light follows the pointer across project cards.
+    document.querySelectorAll('.card').forEach(function(c){ c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX-r.left)+'px'); c.style.setProperty('--my', (e.clientY-r.top)+'px'); }); });
+  }
 })();
 </script>
 </body>
