@@ -202,7 +202,24 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .card.wide .nums div{border:1px solid var(--line);border-radius:14px;background:#0d0d10;padding:18px 20px;min-width:132px}
 .card.wide .nums b{display:block;font:700 28px/1 var(--display);color:var(--ink)}
 .card.wide .nums span{display:block;margin-top:9px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+/* Sunward: a window into the game. The flight lies behind the text and comes out of the dark towards the right. */
+.card.game{--t:404px;grid-column:1/-1;isolation:isolate;min-height:440px;padding:34px;background:#08090b}
+.card.game .txt{max-width:var(--t);gap:14px;justify-content:center}
+.card.game h3{font-size:clamp(32px,4.2vw,46px);line-height:1.04}
+.card.game .stack{margin-top:0}
+.card.game .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.card.game .play::after{content:"";position:absolute;inset:0}
+.card.game .code{position:relative;z-index:1;background:rgba(8,9,11,.66)}
+.view{position:absolute;inset:0;margin:0;z-index:-1;overflow:hidden}
+.view img,.view video{position:absolute;top:0;right:0;width:74%;height:100%;object-fit:cover;object-position:76% 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.view video{opacity:0}
+.view video.on{opacity:1}
+.view::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08090b calc(var(--t) - 100px),rgba(8,9,11,.93) calc(var(--t) - 30px),rgba(8,9,11,.78) calc(var(--t) + 34px),rgba(8,9,11,.44) calc(var(--t) + 100px),rgba(8,9,11,.14) calc(var(--t) + 170px),rgba(8,9,11,0) calc(var(--t) + 250px))}
+.card:hover .view img,.card:hover .view video{transform:scale(1.035)}
 @media (max-width:760px){.card.wide{flex-direction:column;align-items:stretch;gap:16px}.card.wide .nums div{flex:1;min-width:0}}
+@media (max-width:900px){.card.game{--t:350px}}
+@media (max-width:760px){.card.game{min-height:0;padding:0 22px 22px}.card.game .txt{max-width:none}.view{position:relative;inset:auto;margin:0 -22px;aspect-ratio:16/9}.view img,.view video{width:100%}.view::after{background:linear-gradient(180deg,rgba(8,9,11,0) 60%,rgba(8,9,11,.55) 82%,#08090b)}}
+@media (max-width:480px){.view{aspect-ratio:4/3}.card.game .btn{flex:1;justify-content:center;padding:0 14px;white-space:nowrap}}
 @media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.cards{grid-template-columns:1fr}.card.lead{grid-column:auto}}
 </style>
@@ -210,8 +227,21 @@ section{padding:72px 0;border-top:1px solid var(--line)}
   <div class="wrap">
     <span class="label">Projects</span>
     <h2>Things I've built</h2>
-    <p class="intro">A selection of my work. Most cards open the GitHub repository with the code and a README; the blood donor app opens its Google Play page.</p>
+    <p class="intro">A selection of my work. Most cards open the GitHub repository with the code and a README; Sunward opens the game and the blood donor app its Google Play page.</p>
     <div class="cards">
+      <article class="card game">
+        <figure class="view">
+          <img src="sunward.jpg" width="1600" height="900" loading="lazy" alt="The white and orange ship of Sunward shooting at an asteroid in front of a ringed ice planet">
+          <video id="clip" src="sunward.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+        </figure>
+        <div class="txt">
+          <span class="go">3D browser game</span>
+          <h3>Sunward</h3>
+          <p>A space shooter that runs in the browser, so there is nothing to install. Machines are building a black shell around the sun, and you fly in through five sectors to break it open. There is no downloaded art or music in it: the ships, the planets and even the songs are made by code. One of its tests is an autopilot that plays the game from start to finish.</p>
+          <div class="stack"><span>TypeScript</span><span>Three.js</span><span>WebGL</span><span>Web Audio</span><span>React</span></div>
+          <div class="acts"><a class="btn solid play" href="https://ahsan-muhd-444.github.io/sunward/" target="_blank" rel="noopener">Play Sunward</a><a class="btn code" href="https://github.com/ahsan-muhd-444/sunward" rel="noopener">Code on GitHub</a></div>
+        </div>
+      </article>
       <a class="card lead" href="https://github.com/ahsan-muhd-444/cineverse" rel="noopener">
         <div class="txt">
           <span class="go">Real-time web app</span>
@@ -515,6 +545,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mute);fo
     seen.observe(cv);
     new IntersectionObserver(function(es){ wOn = es[0].isIntersecting; cancelAnimationFrame(wRaf); if(wOn) wRaf = requestAnimationFrame(loopWaves); }).observe(wv);
   } else { run(); }
+
+  // The clip on the Sunward card plays only while it is on screen. With reduced motion or data saving the picture under it stays.
+  var clip = document.getElementById('clip'), net = navigator.connection;
+  if(IO && !still && !(net && net.saveData)){
+    clip.addEventListener('playing', function(){ clip.classList.add('on'); });
+    new IntersectionObserver(function(es){
+      if(es[es.length-1].intersectionRatio > 0.2){ var p = clip.play(); if(p) p.catch(function(){}); } else { clip.pause(); }
+    }, {threshold:[0,0.25]}).observe(clip);
+  }
 
   if(!still){
     // Sections rise into place as they are scrolled to.
